@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휴넷 2027 교육계획 30초 진단</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ink:#222; --ink2:#444; --muted:#777; --line:#DDDDDD; --soft:#F6F6F6;
+  --accent:#ED1C24; color-scheme: light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;padding:0 20px 64px}
+.shell{max-width:600px;margin:0 auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:700;letter-spacing:-0.01em}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 16px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:15px}
+.brand span{color:var(--muted);font-weight:400;margin-left:8px;font-size:14px}
+.top small{color:var(--muted);font-size:13px}
+.preview-flag{position:fixed;right:12px;bottom:12px;background:#555;color:#fff;font-size:12px;padding:5px 9px;border-radius:4px;opacity:.8;z-index:9}
+.eyebrow{display:none}
+/* progress */
+.progress{margin-bottom:18px}
+.progress-top{font-size:13px;color:var(--muted);margin-bottom:6px}
+.progress-top span+span{display:none}
+.track{height:2px;background:var(--line)}
+.fill{height:100%;background:var(--ink);transition:width .2s}
+/* question */
+.q h2{font-size:22px;line-height:1.45;margin-bottom:4px}
+.q .hint{color:var(--muted);font-size:14px;margin-bottom:18px}
+.opts{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer}
+.opt:hover{border-color:#999}
+.opt b{font-weight:500;font-size:16px}
+.opt small,.opt .ck{display:none}
+#opts .opt:not(.single){display:flex;justify-content:space-between;align-items:center;gap:12px}
+#opts .opt:not(.single) .ck{display:grid;place-items:center;width:20px;height:20px;border:1px solid #BBB;border-radius:3px;font-size:13px;color:#fff;flex:none}
+#opts .opt:not(.single)[aria-pressed="true"] .ck{background:var(--ink);border-color:var(--ink)}
+.q .nav{position:sticky;bottom:0;background:#fff;padding:12px 0;margin-top:8px;border-top:1px solid var(--line)}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--soft)}
+.opt[aria-pressed="true"] b{font-weight:700}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.btn{display:inline-block;border:0;border-radius:6px;padding:13px 22px;font-weight:700;font-size:16px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:#D3121A}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.big{padding:15px 24px}
+.btn.block{width:100%}
+.link{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+/* result */
+.res-head{margin-bottom:20px}
+.res-head h1{font-size:24px;line-height:1.4}
+.res-head h1 em{font-style:normal}
+.chips{font-size:14px;color:var(--muted);margin-top:6px}
+.chip+.chip::before{content:" · "}
+.stage-note{font-size:15px;color:var(--ink2);margin-bottom:8px}
+.stage-note b{font-weight:600}
+.sec-title{display:flex;align-items:center;gap:9px;font-size:18px;color:var(--c,var(--ink));margin:40px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--c,var(--ink))}
+.sec-title .ic{width:28px;height:28px;border-radius:7px;background:var(--c,var(--ink));display:grid;place-items:center;flex:none}
+.sec-title .ic svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec-title small{display:none}
+.card{padding:4px 0 8px;margin-bottom:8px}
+.card .tag,.card .why{display:none}
+.card h3{font-size:17px;line-height:1.45;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.card li{font-size:15px;color:var(--ink2)}
+.card li b{color:var(--ink);font-weight:600}
+.card .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+.mini{font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+.mini.soft{color:var(--muted);font-weight:400}
+.roadmap{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.roadmap li span{color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:500}
+.tbl td.num{font-weight:700;white-space:nowrap}
+.ba{font-size:14px}
+.ba-row{display:grid;grid-template-columns:84px 1fr 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ba-row.h{font-size:13px;color:var(--muted)}
+.ba-row .now{color:var(--muted)}
+.ba-row .aft{font-weight:600}
+.stats{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.sbar{height:8px;background:var(--soft)}
+.sbar i{display:block;height:100%;background:#999}
+.srow.me .sbar i{background:var(--accent)}
+.srow .pct{text-align:right;font-variant-numeric:tabular-nums}
+.check details{border-bottom:1px solid var(--line);padding:10px 0}
+.check summary{cursor:pointer;font-size:15px;list-style:none;display:grid;grid-template-columns:22px 1fr 16px;gap:4px}
+.check summary::-webkit-details-marker{display:none}
+.check summary::after{content:"+";color:var(--muted)}
+.check details[open] summary::after{content:"–"}
+.check summary .n{color:var(--muted)}
+.check p{font-size:14px;color:var(--ink2);padding:6px 0 0 26px}
+.labs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.labs>div{border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.labs span{font-size:13px;color:var(--muted)}
+.labs ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px;font-size:14.5px}
+.labs-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--ink2)}
+@media (max-width:520px){.labs{grid-template-columns:1fr}}
+.mid-cta{margin:28px 0 4px;background:var(--soft);border-radius:6px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mid-cta b{display:block;font-size:15px}
+.mid-cta span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink);padding:10px 16px;font-size:14px}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.cta-box{margin-top:36px;padding-top:24px;border-top:1px solid var(--ink);display:grid;gap:14px}
+.cta-box h2{font-size:18px;line-height:1.5}
+.cta-box p{color:var(--ink2);font-size:15px}
+.foot{font-size:12px;color:#999;margin-top:28px;line-height:1.7}
+/* booking */
+.host b{font-weight:500}
+.ava{display:none}
+.reco{font-size:13px;font-weight:600;color:var(--accent);margin-left:8px}
+.host small{display:block;color:var(--muted);font-size:13.5px}
+.opt .host small{display:block}
+.dates{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.date{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 4px;text-align:center;cursor:pointer;display:grid}
+.date b{font-size:16px;font-weight:600}
+.date small{font-size:12px;color:var(--muted)}
+.date[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.date[aria-pressed="true"] small{color:#ddd}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg .opt{text-align:center;padding:12px 6px}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:14px;font-weight:600}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:11px 12px;background:#fff;font-size:16px}
+.field input:focus,.field textarea:focus{border-color:var(--ink);outline:none}
+.privacy{font-size:12.5px;color:var(--muted)}
+.sub{font-size:14px;font-weight:600;margin:20px 0 8px}
+.done{display:grid;gap:14px}
+.done .big-ck{display:none}
+.summary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:grid;gap:4px;font-size:15px}
+.summary div{display:grid;grid-template-columns:86px 1fr;gap:8px}
+.summary span{color:var(--muted)}
+.summary b{font-weight:500}
+.intro-meet{font-size:14px;color:var(--muted);margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap}
+.intro-meet b{font-weight:500}
+@media (max-width:520px){
+  .dates{grid-template-columns:repeat(4,1fr)}
+  .srow{grid-template-columns:110px 1fr 40px}
+  .ba-row{grid-template-columns:68px 1fr 1fr;font-size:13px}
+}
+</style>
+</head>
+<body>
+<!-- Apps Script가 여기에 수신자 정보·설정을 채워 넣습니다. 파일을 그냥 열면(미리보기) 기본값으로 동작합니다. -->
+<script type="application/json" id="ctx">{"__static":true,"endpoint":"https://script.google.com/macros/s/AKfycbyWUm2SPm9TarUBvVvbXxOneN0gpPe7zOa95UAwHlLHxRcAcx5pb3PMaaje9O-qvvXh/exec","proposalUrl":"https://drive.google.com/file/d/1uBmQEd3unmFzxoUQx4XO3XMwPdb5S462/view","homeUrl":"https://hrd.hunet.co.kr","links":{},"hosts":[{"desc":"교육 전반 · 2027 계획 초안을 같이 잡아드립니다","name":"채영민","id":"mgr","fit":[],"role":"담당 매니저"}]}</script>
+<div class="shell">
+  <div class="top"><div class="brand">휴넷<span>2027 교육계획 진단</span></div><small id="who"></small></div>
+  <main id="app" aria-live="polite"></main>
+</div>
+<div class="preview-flag" id="pvflag" hidden>미리보기 모드 · 기록은 이 브라우저에만 저장</div>
+
+<script>
+/* ============ 1. 설정 · 컨텍스트 ============ */
+var DEFAULT_CTX = {
+  rid: '', company: '', contact: '', email: '', preNeed: '', go: '', src: '',
+  proposalUrl: '',                       // 제안서 PDF(구글드라이브 등) 공유 링크
+  homeUrl: 'https://hrd.hunet.co.kr',
+  links: {},                             // 솔루션별 상세 페이지 링크 (없으면 제안서로 연결)
+  hosts: [
+    {id:'mgr',  name:'채영민', role:'담당 매니저',            desc:'교육 전반 · 2027 계획 초안을 같이 잡아드립니다', fit:[]},
+    {id:'ai',   name:'',       role:'AI · AX 교육 컨설턴트',   desc:'AI 리터러시 진단 · 부서별 AI 과정 설계',       fit:['ai']},
+    {id:'gov',  name:'',       role:'정부지원 · 환급 전담',     desc:'받을 수 있는 사업 · 예상 지원금 계산',          fit:['budget','legal']},
+    {id:'labs', name:'',       role:'연수원 LABS 3.0 매니저',  desc:'3.0 전환 안내 · 실제 화면 시연',             fit:['ops']}
+  ],
+  stats: null                             // {n:응답수, needs:{ai:0.4,...}} — 10명 이상일 때만 표시
+};
+var CTX = (function(){
+  var p = new URLSearchParams(location.search);
+  try { var t = document.getElementById('ctx').textContent.trim(); if (t && t.charAt(0)==='{') {
+    var c = Object.assign({}, DEFAULT_CTX, JSON.parse(t));
+    // GitHub Pages 등 외부 주소에 올린 경우: 수신자 정보는 링크(?rid=&c=&src=)에서 읽습니다.
+    if (c.__static) Object.assign(c, {rid:p.get('rid')||'', company:p.get('c')||'', preNeed:p.get('n')||'', go:p.get('go')||'', src:p.get('src')||''});
+    return c;
+  } } catch(e){}
+  return Object.assign({}, DEFAULT_CTX, {rid:p.get('rid')||'', company:p.get('c')||'', preNeed:p.get('n')||'', go:p.get('go')||'', src:p.get('src')||'', __preview:true});
+})();
+var IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+if (CTX.__preview) document.getElementById('pvflag').hidden = false;
+
+/* ============ 2. 콘텐츠 (출처: 2027 휴넷 중견·중소 통합제안서) ============ */
+var NEEDS = {
+  ai:     {label:'AI 교육'},
+  leader: {label:'팀장 · 핵심인재 육성'},
+  career: {label:'신입 · 승진자 교육'},
+  legal:  {label:'법정교육'},
+  budget: {label:'적은 예산으로 교육 넓히기'},
+  ops:    {label:'교육 운영 부담 줄이기'},
+  info:   {label:'아직 정리 전 (다른 회사 사례가 궁금해요)'}
+};
+var SIZES  = {s1:'100명 미만', s2:'100~300명', s3:'300~1,000명', s4:'1,000명 이상'};
+var STAGES = {idea:{label:'아직 구상 전',sub:'올해 결과 정리 중'}, draft:{label:'초안 작성 중',sub:'항목은 대략 정함'}, budget:{label:'예산 확정 대기',sub:'보고 · 결재만 남음'}, fixed:{label:'확정, 실행 준비',sub:'업체 · 일정 정하는 중'}};
+var BLOCKS = {
+  money:  {label:'예산이 부족해요'},
+  people: {label:'운영할 사람이 없어요', sub:'담당자 1명 또는 겸직'},
+  engage: {label:'임직원이 잘 안 들어요', sub:'참여율 · 이수율'},
+  prove:  {label:'성과를 보여주기 어려워요', sub:'경영진 보고 · 설득'},
+  content:{label:'맞는 콘텐츠 찾기가 어려워요', sub:'직무 · 산업 특화'}
+};
+
+var SOL = {
+  ai: {tag:'AI 역량', title:'수준 진단 → 기초 → 업무 활용 → 자동화, 순서대로',
+    why:'AI 교육은 "무엇을"보다 "누구부터"가 먼저입니다. 부서 · 직급별 격차를 확인하고 정부지원 과정으로 부담을 줄이세요.',
+    pts:['<b>AI 리터러시 진단</b> — 부서 · 직급별 AI 활용 격차, 교육 전후 변화를 숫자로','<b>AI 기초 · 융합 훈련</b> — 기초 최대 100% · 융합 90% 정부지원 (우선지원대상)','<b>인재키움 프리미엄</b> — AI 실무 집체 27개 과정, 최대 95% 지원','바이브코딩 · n8n 자동화 · 리더의 AI 도입 전략까지 트랙별 구성'],
+    pages:'p.50 · p.54', link:'ai', host:'ai'},
+  leader: {tag:'리더 · 핵심인재', title:'팀장 공백에 대비해, 후보군부터 미리 키우기',
+    why:'리더십 교육은 한 번의 특강보다 연중 루틴과 "변화의 증거"가 남아야 경영진 보고가 쉬워집니다.',
+    pts:['<b>팀장 리더십 스쿨</b> — 온라인 + 오프라인 워크숍 + AI 롤플레잉 실습','<b>리더십저니</b> — 리더십 Tips 800개+, 월 최대 10회 1:1 코칭 (구독형)','<b>휴넷 MBA Online</b> — 서울대 · 연세대 · KAIST 등 교수진 15인','<b>터닝포인트 큐브</b> — 360 다면진단으로 리더십 변화를 증명'],
+    pages:'p.32 · p.36 · p.40 · p.48', link:'leader', host:'mgr'},
+  career: {tag:'신입 · 승진자', title:'입사 90일과 승진 직후, 결정적 순간을 설계',
+    why:'이탈과 성과 정체가 가장 많이 생기는 시점은 입사 직후와 역할이 바뀐 직후입니다.',
+    pts:['<b>온보딩 저니</b> — 입사 전 D-0부터 90일 회고까지 단계별 구성','<b>승진자 스텝업 저니</b> — 직급별 결정적 순간을 AI로 미리 연습','<b>직급별 프리미엄 이러닝</b> — 사원 · 과장 · 팀장 · 임원 전환 과정 (환급 과정 포함)','핵심가치 내재화 <b>Value Alive</b> — 게임 · 딜레마 트레이닝'],
+    pages:'p.34 · p.41 · p.43', link:'career', host:'mgr'},
+  legal: {tag:'법정의무교육', title:'법정교육은 한 곳에서, 이수율은 높게',
+    why:'매년 개정 법령을 챙기고 미이수자를 쫓는 일은 연수원과 콘텐츠로 줄일 수 있습니다.',
+    pts:['<b>2027 개정 법령 · 판례 반영</b> 5대 법정 + 안전보건(상 · 하반기)','<b>예능형 콘텐츠</b> — 학습자 만족도 4.8 / 5.0, 영문 자막 제공','고용노동부 인 · 지정 위탁교육기관','법정교육 예산으로 직무교육까지 묶는 <b>휴넷 FLEX</b> 구독'],
+    pages:'p.28 · p.29 · p.30', link:'legal', host:'gov'},
+  budget: {tag:'저예산', title:'같은 예산으로 전 직원 교육까지',
+    why:'법정교육만 따로 사던 비용에 구독과 정부지원을 조합하면 교육 범위가 크게 넓어집니다.',
+    pts:['<b>휴넷 FLEX</b> — 법정 + 마이크로러닝 1만 개+ + 전용 연수원을 하나의 구독으로','<b>HRD 아카이브</b> — 전 직원 상시 이러닝, 우선지원 90% · 1,000인 미만 80% 지원','<b>AI 기초 · 융합</b> 최대 100%, <b>인재키움</b> 최대 95%','신청부터 운영 · 환급까지 휴넷이 대행'],
+    pages:'p.12 · p.13 · p.54', link:'budget', host:'gov'},
+  ops: {tag:'운영 자동화', title:'담당자 한 명이어도 돌아가는 연수원',
+    why:'등록 · 독려 · 집계 · 보고 같은 반복 업무를 연수원에 맡기고, 담당자는 계획에 집중하세요.',
+    pts:['<b>전용 연수원 LABS</b> — 표준 템플릿으로 2주 오픈, PC · 모바일','인사 DB 연동 · 학습 패턴 기반 <b>맞춤 독려 자동 발송</b>','수료 현황 실시간 대시보드, <b>월간 · 연간 리포트 자동 생성</b>','100% 정규직 고객센터 · 환급 신청 대행'],
+    pages:'p.16 ~ p.19', link:'ops', host:'labs'},
+  info: {tag:'정보 · 트렌드', title:'다른 회사의 2027 계획, 이렇게 참고하세요',
+    why:'계획을 세우기 전에 경영 이슈와 다른 회사 사례를 먼저 보면, 내부 보고의 근거가 탄탄해집니다.',
+    pts:['<b>FORESIGHT KOREA 2027</b> — 전문가 31인의 2027 경영 이슈, 이러닝 31차시 (지난 2년 만족도 4.88)','<b>휴넷 라이브 세미나</b> — 매월 HRD 트렌드 · 기업 사례 · 실시간 Q&amp;A','<b>APL FESTA</b> — AI 시대 기업교육 방향, 플랫폼 · 솔루션 직접 체험 (연 1회 · 무료)','아래 "다른 담당자들의 선택"과 체크리스트도 함께 보세요'],
+    pages:'p.23 · p.37', link:'info', host:'mgr'}
+};
+var ROADMAP = {
+  s1:{t:'기본기부터 갖추기', steps:[['STEP 1','법정 · 안전보건 필수','정부지원(HRD 아카이브 · 인재키움)으로 비용 최소화'],['STEP 2','전 직원 상시 학습','휴넷 FLEX · 직무 이러닝'],['STEP 3','리더 키우기','팀장 대상 리더십저니부터']]},
+  s2:{t:'교육 체계 만들기', steps:[['STEP 1','전 직원 FLEX','법정 + 직무 + 연수원을 한 번에'],['STEP 2','리더 육성','팀장 리더십 · 승진자 스텝업'],['STEP 3','AI 전환','AI 진단 → 정부지원 AI 과정']]},
+  s3:{t:'리더 · 핵심인재 육성', steps:[['STEP 1','전 직원 FLEX','직무특화 이러닝 · 정부지원 병행'],['STEP 2','핵심인재 · 팀장','MBA · 팀장 리더십 스쿨 · 360 진단'],['STEP 3','경영진 · AX','휴넷CEO · AX 리더십 진단']]},
+  s4:{t:'전사 육성 체계 · AX 전환', steps:[['STEP 1','현황 진단','AI 리터러시 · 리더십 진단으로 기준선'],['STEP 2','직급별 저니','온보딩 → 스텝업 → 핵심인재 파이프라인'],['STEP 3','연수원 통합','LABS로 운영 · 보고 자동화']]}
+};
+var STAGE_NOTE = {
+  idea:  '<b>구상 단계</b>라면 아래 규모별 구성안을 뼈대로 쓰시고, 30분 미팅에서 <b>2027 연간계획 초안</b>을 같이 잡아드립니다.',
+  draft: '<b>초안이 있으시다면</b> 정부지원을 적용했을 때 비용이 얼마나 줄어드는지 <b>항목별로 다시 계산</b>해 드립니다.',
+  budget:'<b>예산 확정을 앞두고 계시다면</b> 내부 보고에 바로 쓰실 <b>연간 계획 예시와 견적</b>을 이번 주 안에 드릴 수 있습니다.',
+  fixed: '<b>계획이 확정되셨다면</b> 실행 준비가 핵심입니다. 연수원은 <b>2주면 오픈</b>되니, 일정만 맞춰 보시면 됩니다.'
+};
+var CHECKLIST = [
+  ['우선지원대상기업인지 먼저 확인','고용24 → 마이페이지 → 재직자 훈련관리 → 사업주 훈련 → 지원한도 조회. 우선지원대상이면 AI 기초 최대 100%, HRD 아카이브 90% 등 지원 폭이 커집니다.'],
+  ['법정 · 안전보건교육을 연간 캘린더에 먼저','5대 법정의무교육과 상 · 하반기 안전보건교육 일정을 먼저 박아 두면, 나머지 교육 일정이 겹치지 않습니다.'],
+  ['AI 교육은 수준 진단부터','부서 · 직급별 AI 활용 격차를 먼저 보면 "누구에게 무엇을"이 정해지고, 교육 후 같은 진단으로 변화를 보고할 수 있습니다.'],
+  ['정부지원은 공고 전에 계획 확정','정부지원 과정은 공고 후 정해진 물량 안에서 운영됩니다. 대상 · 인원을 미리 정해 두면 공고 즉시 신청할 수 있습니다.'],
+  ['연말 보고 지표를 계획 단계에서','이수율 · 만족도 · 사전/사후 진단 중 무엇으로 보고할지 지금 정해 두면, 연말 결과보고가 훨씬 쉬워집니다.']
+];
+
+/* ============ 3. 상태 · 기록 ============ */
+var S = {
+  sid: (Date.now().toString(36) + Math.random().toString(36).slice(2,7)),
+  needs: [], size:'', stage:'', block:'', blocks: [], step:0,
+  host:'', mode:'', dates:[], time:'', from:'diag'
+};
+if (CTX.preNeed && NEEDS[CTX.preNeed]) { S.needs = [CTX.preNeed]; S.step = 1; }
+
+function track(ev, item, value){
+  var row = {ts:new Date().toISOString(), sid:S.sid, rid:CTX.rid||'', company:CTX.company||'', ev:ev, item:item||'', value:(value==null?'':String(value)), src:CTX.src||''};
+  try {
+    if (IS_GAS) { google.script.run.logEvent(row); return; }
+    if (CTX.endpoint) { fetch(CTX.endpoint,{method:'POST',mode:'no-cors',body:JSON.stringify({type:'event',data:row})}); return; }
+    var k='hunet27_events', a=JSON.parse(localStorage.getItem(k)||'[]'); a.push(row); localStorage.setItem(k, JSON.stringify(a));
+  } catch(e){}
+  if (window.console) console.log('[track]', row);
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function hostLabel(h){return h.name ? (h.name + ' · ' + h.role) : h.role;}
+function propUrl(page){ var u = CTX.proposalUrl || (CTX.__preview ? '2027_휴넷_통합제안서.pdf' : ''); if (!u) return CTX.homeUrl; if (page && /\.pdf(\?|$)/i.test(u)) u += '#page='+page; return u; }
+function solUrl(key, pages){ if (CTX.links && CTX.links[key]) return CTX.links[key]; var m = String(pages||'').match(/\d+/); return propUrl(m && m[0]); }
+var app = document.getElementById('app');
+function go(html){ app.innerHTML = html; window.scrollTo({top:0,behavior:'smooth'}); }
+if (CTX.company) document.getElementById('who').textContent = CTX.company + ' 교육담당자님';
+
+/* ============ 4. 진단 ============ */
+var QUESTIONS = [
+  {key:'needs', multi:true, title:'2027년, 풀고 싶은<br>교육 고민은 무엇인가요?', hint:'해당되는 것을 모두 골라 주세요.', opts:NEEDS},
+  {key:'size',  title:'임직원 규모는 어느 정도인가요?', hint:'규모에 맞는 구성안을 보여드릴게요.', opts:SIZES},
+  {key:'stage', title:'2027 교육계획은<br>지금 어느 단계인가요?', hint:'단계에 맞춰 필요한 것만 추려 드릴게요.', opts:STAGES},
+  {key:'block', multi:true, title:'교육을 할 때<br>걸림돌은 무엇인가요?', hint:'해당되는 것을 모두 골라 주세요. 해결 방법을 결과에 함께 넣어 드릴게요.', opts:BLOCKS}
+];
+function renderQ(){
+  var q = QUESTIONS[S.step], total = QUESTIONS.length;
+  var opts = Object.keys(q.opts).map(function(k){
+    var o = q.opts[k], lab = typeof o==='string'?o:o.label, sub = typeof o==='string'?'':(o.sub||'');
+    var on = q.multi ? arrOf(q).indexOf(k)>-1 : S[q.key]===k;
+    return '<button class="opt'+(q.multi?'':' single')+'" aria-pressed="'+on+'" data-k="'+k+'"><span><b>'+esc(lab)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="ck">'+(on?'✓':'')+'</span></button>';
+  }).join('');
+  go('<section class="q">'+
+     '<div class="progress"><div class="progress-top"><span>질문 '+(S.step+1)+' / '+total+'</span><span>클릭만 하시면 됩니다</span></div><div class="track"><div class="fill" style="width:'+((S.step+1)/total*100)+'%"></div></div></div>'+
+     '<span class="eyebrow">30초 진단</span><h2>'+q.title+'</h2><p class="hint">'+q.hint+'</p>'+
+     '<div class="opts" id="opts">'+opts+'</div>'+
+     '<div class="nav">'+(S.step>0?'<button class="link" id="back">← 이전</button>':'<span></span>')+
+     (q.multi?'<button class="btn" id="next" '+(arrOf(q).length?'':'disabled')+'>다음</button>':'')+'</div></section>');
+  document.getElementById('opts').onclick = function(e){
+    var b = e.target.closest('.opt'); if(!b) return; var k = b.dataset.k;
+    if (q.multi){
+      var arr = arrOf(q), i = arr.indexOf(k); if (i>-1) arr.splice(i,1); else arr.push(k);
+      b.setAttribute('aria-pressed', i===-1); b.querySelector('.ck').textContent = i===-1?'✓':'';
+      document.getElementById('next').disabled = !arr.length;
+    } else {
+      if (q.key==='needs'){ S.needs=[k]; track('q_needs', k, 1); }
+      else { S[q.key] = k; track('q_'+q.key, k, q.opts[k].label||q.opts[k]); }
+      Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'),function(x){x.setAttribute('aria-pressed', x===b); x.querySelector('.ck').textContent = x===b?'✓':'';});
+      setTimeout(nextQ, 150);
+    }
+  };
+  var n = document.getElementById('next'); if (n) n.onclick = function(){ var arr = arrOf(q); if (q.key==='block') S.block = arr.join(','); track('q_'+q.key, arr.join(','), arr.length); nextQ(); };
+  var bk = document.getElementById('back'); if (bk) bk.onclick = function(){ S.step--; renderQ(); };
+  var tm = document.getElementById('tomeet'); if (tm) tm.onclick = function(){ track('meet_open','skip_diag'); S.from='skip'; renderMeet(0); };
+}
+function arrOf(q){ return q.key==='needs' ? S.needs : S.blocks; }
+function nextQ(){ S.step++; if (S.step >= QUESTIONS.length){ track('diag_done', S.needs.join(','), [S.size,S.stage,S.block].join('|')); renderResult(); } else renderQ(); }
+
+/* ============ 5. 결과 ============ */
+function renderResult(){
+  track('result_view', S.needs.join(','));
+  var order = S.needs.slice().sort(function(a,b){ return (a==='info')-(b==='info'); }).slice(0,3);
+  if (S.blocks.indexOf('money')>-1 && order.indexOf('budget')<0) order.push('budget');
+  if (S.blocks.indexOf('people')>-1 && order.indexOf('ops')<0) order.push('ops');
+  order = order.slice(0,4);
+  var name = CTX.company ? esc(CTX.company)+'의 ' : '';
+  var cards = order.map(function(k){ var s = SOL[k]; return '<article class="card"><span class="tag">'+s.tag+'</span><h3>'+s.title+'</h3><p class="why">'+s.why+'</p><ul>'+s.pts.slice(0,3).map(function(p){return '<li><span>'+p+'</span></li>';}).join('')+'</ul>'+
+    '<div class="acts"><a class="mini" href="'+esc(solUrl(s.link, s.pages))+'" target="_blank" rel="noopener" data-t="content_click" data-i="'+k+'">제안서 '+s.pages+' 보기</a><button class="mini soft" data-meet="'+s.host+'" data-i="'+k+'">이 주제로 상담</button></div></article>'; }).join('');
+
+  var rm = ROADMAP[S.size] || ROADMAP.s2;
+  var road = '<ol class="roadmap">'+rm.steps.map(function(s){return '<li><b>'+s[1]+'</b> <span>— '+s[2]+'</span></li>';}).join('')+'</ol>';
+
+  var blockHtml = S.blocks.map(blockSection).join('');
+  var statsHtml = statsSection();
+  var chk = '<div class="check">'+CHECKLIST.map(function(c,i){return '<details data-i="'+i+'"><summary><span class="n">'+(i+1)+'</span><span>'+c[0]+'</span></summary><p>'+c[1]+'</p></details>';}).join('')+'</div>';
+
+  var chips = S.needs.map(function(k){return '<span class="chip">'+esc(NEEDS[k].label)+'</span>';}).join('') + (S.size?'<span class="chip">'+SIZES[S.size]+'</span>':'') + (S.blocks.length?'<span class="chip">걸림돌: '+esc(S.blocks.map(function(b){return BLOCKS[b].label;}).join(', '))+'</span>':'');
+
+  go('<section class="res-head"><span class="eyebrow">진단 결과</span><h1>'+name+'2027 교육,<br><em>이렇게 시작해 보세요</em></h1><div class="chips">'+chips+'</div></section>'+
+     (S.stage?'<p class="stage-note">'+STAGE_NOTE[S.stage]+'</p>':'')+
+     secOpen('rec')+'추천 구성</h2>'+cards+
+     secOpen('road')+(SIZES[S.size]?SIZES[S.size]+' 기업이라면, 이 순서로':'이 순서로 시작해 보세요')+'</h2>'+road+
+     '<section class="mid-cta"><div><b>이 결과, 직접 설명 들어보시겠어요?</b><span>30분 · 방문 또는 화상 · 들어보시고 정하셔도 됩니다</span></div><button class="btn ghost" id="cta2">직접 설명 듣기</button></section>'+
+     blockHtml + labsSection() + statsHtml +
+     secOpen('check')+'2027 계획 체크리스트</h2>'+chk+
+     '<section class="cta-box"><h2>30분이면 맞춤으로 정리해 드립니다</h2><p>2027 교육계획 초안과 받을 수 있는 정부지원을 함께 봐 드려요. 도입 여부는 들어보시고 정하셔도 됩니다.</p><button class="btn big block" id="cta">미팅 날짜 고르기</button>'+
+     '<div style="display:flex;gap:16px;flex-wrap:wrap"><a class="link" href="'+esc(propUrl())+'" target="_blank" rel="noopener" data-t="proposal_click" data-i="full">제안서 전체 보기</a><button class="link" id="restart">다시 진단하기</button></div></section>'+
+     '<p class="foot">※ 정부지원 기준은 2026년 사업 공고 기준이며, 2027년 지원율 · 조건은 정부 공고에 따라 달라질 수 있습니다. 우선지원대상기업(중소기업) 소속 고용보험 가입 근로자 대상이며 수료 기준을 충족해야 지원됩니다.</p>');
+
+  app.onclick = function(e){
+    var a = e.target.closest('[data-t]'); if (a) track(a.dataset.t, a.dataset.i, a.textContent.trim());
+    var m = e.target.closest('[data-meet]'); if (m){ track('meet_open','card:'+m.dataset.i); S.from='card:'+m.dataset.i; renderMeet(0); }
+  };
+  if (!app._tg){ app._tg = 1; app.addEventListener('toggle', function(e){ if (e.target.tagName==='DETAILS' && e.target.open) track('checklist_open', e.target.dataset.i); }, true); }
+  document.getElementById('cta').onclick = function(){ track('meet_open','result_cta'); S.from='result'; renderMeet(0); };
+  document.getElementById('cta2').onclick = function(){ track('meet_open','result_mid'); S.from='result'; renderMeet(0); };
+  document.getElementById('restart').onclick = function(){ track('restart'); S.step=0; app.onclick=null; renderQ(); };
+}
+var SEC = {
+  rec:   ['#ED1C24', '<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>'],
+  road:  ['#2563EB', '<path d="M4 19h5v-5h5V9h6"/><path d="M17 6l3 3-3 3"/>'],
+  block: ['#C2410C', '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.3"/>'],
+  labs:  ['#7C3AED', '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'],
+  check: ['#15803D', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12.5l3 3 5-6"/>'],
+  stats: ['#555555', '<path d="M6 20V11M12 20V5M18 20v-6"/>']
+};
+function secOpen(k){ var s = SEC[k]; return '<h2 class="sec-title" style="--c:'+s[0]+'"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+s[1]+'</svg></span>'; }
+function labsSection(){
+  return secOpen('labs')+'휴넷 연수원, LABS 3.0으로 바뀝니다</h2>'+
+    '<div class="labs"><div><span>교육담당자는</span><ul><li>AI와 함께 우리 회사 과정 직접 설계</li><li>인사 DB 연동 · 일괄 등록</li><li>대시보드 · 결과보고서 자동 완성</li></ul></div>'+
+    '<div><span>임직원은</span><ul><li>직무 · 스킬 기반 AI 맞춤 추천</li><li>막히면 AI 코치 iLearn에 바로 질문</li><li>진단 → 로드맵 → 성장 기록 한눈에</li></ul></div></div>'+
+    '<div class="labs-foot"><span>전환 일정과 달라지는 점은 실제 화면으로 보여드립니다.</span><button class="btn ghost" data-meet="labs" data-i="labs30">전환 안내 · 시연 받기</button></div>';
+}
+function blockSection(b){
+  if (b==='money') return secOpen('block')+'예산이 걸림돌이라면 <small>정부지원 4종 비교</small></h2><table class="tbl"><tr><th>사업</th><th>이럴 때</th><th>지원</th></tr>'+
+    '<tr><td><b>HRD 아카이브</b></td><td>전 직원 상시 이러닝 · 1인 15시간 이상</td><td class="num">80~90%</td></tr>'+
+    '<tr><td><b>AI 기초 · 융합</b></td><td>AI 입문부터 직무 응용까지</td><td class="num">90~100%</td></tr>'+
+    '<tr><td><b>인재키움 프리미엄</b></td><td>AI 실무 집중 집체훈련 (과정당 최소 15명) · 2027년 시행 여부 미확정</td><td class="num">최대 95%</td></tr>'+
+    '<tr><td><b>사업주훈련 환급</b></td><td>직무 · 직급 이러닝 (고용보험 환급)</td><td class="num">규모별 차등</td></tr></table>';
+  if (b==='people') return secOpen('block')+'운영할 사람이 없다면 <small>교육담당자의 한 달</small></h2><div class="ba"><div class="ba-row h"><span></span><span>지금은</span><span>LABS와 함께라면</span></div>'+
+    [['대상자 등록','엑셀 정리 후 일일이','인사 DB 연동 · 일괄'],['학습 독려','미수강자 개별 연락','맞춤 독려 자동 발송'],['수료 집계','과정마다 수작업','대시보드 실시간'],['환급 신청','서류 직접 준비','휴넷이 대행'],['결과 보고','처음부터 직접 작성','월간 · 연간 자동 생성']].map(function(r){return '<div class="ba-row"><b>'+r[0]+'</b><span class="now">'+r[1]+'</span><span class="aft">'+r[2]+'</span></div>';}).join('')+'</div>';
+  if (b==='engage') return secOpen('block')+'참여율이 걸림돌이라면</h2><article class="card"><ul><li><span><b>예능형 법정교육</b> — 학습자 만족도 4.8 / 5.0, "들어야 해서"가 아니라 "볼 만해서"</span></li><li><span><b>마이크로러닝 1만 개+</b> — 출근길 5분, 직무 · 관심사 기반 AI 추천</span></li><li><span><b>학습 패턴 기반 맞춤 독려</b>가 자동으로 발송</span></li><li><span><b>AI 롤플레잉</b> — 듣는 교육이 아니라 직접 해 보는 실습</span></li></ul></article>';
+  if (b==='prove') return secOpen('block')+'성과 보고가 걸림돌이라면</h2><article class="card"><ul><li><span><b>AI 리터러시 · AX 리더십 진단</b> — 교육 전후를 같은 지표로 비교</span></li><li><span><b>터닝포인트 큐브</b> — 구성원이 체감한 리더 변화를 360 진단으로</span></li><li><span><b>월간 · 연간 결과 리포트 자동 생성</b> — 보고서를 처음부터 쓰지 않아도 됩니다</span></li></ul></article>';
+  if (b==='content') return secOpen('block')+'맞는 콘텐츠가 없다면</h2><article class="card"><ul><li><span><b>1만 개+ 콘텐츠</b>, 매월 마이크로러닝 160개+ · 이러닝 20개+ 신규 · 개편</span></li><li><span><b>산업 · 자격증 1,700개+</b> — 제조 · 반도체 · 건설 · 의료 · 물류 · 금융 등</span></li><li><span><b>직무 특화 900개+</b> — 13개 직무 기본부터 심화까지</span></li><li><span>자체 · 휴넷 · 외부 콘텐츠를 섞어 <b>우리 회사 과정</b>으로 직접 설계</span></li></ul></article>';
+  return '';
+}
+function statsSection(){
+  var st = CTX.stats; if (!st || !st.n || st.n < 10) return '';
+  var keys = Object.keys(NEEDS).filter(function(k){return st.needs[k]!=null;}).sort(function(a,b){return st.needs[b]-st.needs[a];});
+  return secOpen('stats')+'다른 담당자들의 선택 <small>이번 진단 응답 '+st.n+'명 기준 · 실시간</small></h2><div class="stats">'+
+    keys.map(function(k){ var p=Math.round(st.needs[k]*100); return '<div class="srow'+(S.needs.indexOf(k)>-1?' me':'')+'"><span>'+esc(NEEDS[k].label)+'</span><span class="sbar"><i style="width:'+p+'%"></i></span><span class="pct">'+p+'%</span></div>'; }).join('')+
+    '<p class="privacy">빨간 막대가 고르신 항목입니다. 회사명은 공개되지 않습니다.</p></div>';
+}
+
+/* ============ 6. 미팅 예약 ============ */
+var HOLI = ['2026-12-25','2027-01-01','2027-02-08','2027-02-09','2027-03-01'];
+function bizDays(n){ var out=[], d=new Date(); d.setHours(12); d.setDate(d.getDate()+2);
+  while(out.length<n){ var dow=d.getDay(), iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if (dow>0 && dow<6 && HOLI.indexOf(iso)<0) out.push({iso:iso, m:d.getMonth()+1, d:d.getDate(), w:'일월화수목금토'[dow]}); d.setDate(d.getDate()+1);} return out; }
+function recoHost(){ var f = S.needs.slice(); if (S.blocks.indexOf('money')>-1) f.unshift('budget'); if (S.blocks.indexOf('people')>-1) f.unshift('ops');
+  for (var i=0;i<f.length;i++){ for (var j=0;j<CTX.hosts.length;j++){ if ((CTX.hosts[j].fit||[]).indexOf(f[i])>-1) return CTX.hosts[j].id; } } return CTX.hosts[0].id; }
+function renderMeet(step){
+  app.onclick = null;
+  var steps = ['어떻게 만날까요?','언제가 편하세요?','어디로 연락드릴까요?'];
+  S.host = CTX.hosts[0].id;   // 미팅은 항상 담당 매니저와
+  var me = CTX.hosts[0];
+  var head = '<div class="progress"><div class="progress-top"><span>미팅 신청 '+(step+1)+' / 3</span></div><div class="track"><div class="fill" style="width:'+((step+1)/3*100)+'%"></div></div></div><h2 style="font-size:22px;margin:0 0 6px">'+steps[step]+'</h2>'+
+    (step===0 ? '<p class="hint" style="color:var(--muted);font-size:14.5px;margin:0 0 16px">'+esc(hostLabel(me))+'가 직접 안내드립니다.</p>' : '<div style="height:10px"></div>');
+  var body = '', back = step>0 ? '<button class="link" id="mback">← 이전</button>' : (S.from==='skip'||CTX.go==='meet' ? '<button class="link" id="mdiag">먼저 30초 진단하기</button>' : '<button class="link" id="mback0">← 결과로 돌아가기</button>');
+  if (step===0){
+    if (CTX.go==='meet' && S.from==='skip') body += '<div class="intro-meet"><span>30초 진단을 먼저 하시면 미팅 때 <b>맞춤 자료</b>를 들고 갑니다.</span><button class="link" id="mdiag2">진단 먼저 →</button></div>';
+    body += '<div class="seg" id="mopts">'+[['visit','방문 미팅','회사로 찾아갑니다'],['video','화상 미팅','Zoom · Teams'],['call','전화 먼저','10분 통화']].map(function(m){var on=S.mode===m[0];return '<button class="opt" aria-pressed="'+on+'" data-m="'+m[0]+'"><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span></button>';}).join('')+'</div>';
+  } else if (step===1){
+    var days = bizDays(10);
+    body += '<p class="hint" style="color:var(--muted);font-size:14.5px;margin:-8px 0 14px">날짜(최대 2개)를 고르고 <b>시간대를 누르면</b> 바로 넘어갑니다.</p><div class="dates" id="mdates">'+days.map(function(d){var on=S.dates.indexOf(d.iso)>-1;return '<button class="date" aria-pressed="'+on+'" data-d="'+d.iso+'"><small>'+d.m+'월 · '+d.w+'</small><b>'+d.d+'</b></button>';}).join('')+'</div>'+
+      '<p class="sub">시간대</p><div class="seg" id="mtime">'+[['am','오전'],['pm','오후'],['any','아무 때나']].map(function(t){var on=S.time===t[0];return '<button class="opt" aria-pressed="'+on+'" data-t2="'+t[0]+'"><span><b>'+t[1]+'</b></span></button>';}).join('')+'</div>'+
+      '<div class="nav"><span></span><button class="btn" id="mnext" '+(S.dates.length&&S.time?'':'disabled')+'>다음</button></div>';
+  } else {
+    body += '<form id="mform"><div class="field"><label for="f-co">회사명</label><input id="f-co" required value="'+esc(CTX.company)+'" autocomplete="organization"></div>'+
+      '<div class="field"><label for="f-nm">성함 · 직급</label><input id="f-nm" required value="'+esc(CTX.contact)+'" placeholder="예) 김휴넷 과장" autocomplete="name"></div>'+
+      '<div class="field"><label for="f-ph">연락처</label><input id="f-ph" required type="tel" placeholder="010-0000-0000" autocomplete="tel"></div>'+
+      '<div class="field"><label for="f-em">이메일 <span style="color:var(--muted);font-weight:500">(선택)</span></label><input id="f-em" type="email" value="'+esc(CTX.email)+'" autocomplete="email"></div>'+
+      '<div class="field"><label for="f-memo">미리 전하실 말씀 <span style="color:var(--muted);font-weight:500">(선택)</span></label><textarea id="f-memo" rows="2" placeholder="예) 내년 신규 팀장 12명 교육을 고민 중입니다"></textarea></div>'+
+      '<p class="privacy">입력하신 정보는 미팅 일정 안내에만 사용됩니다.</p><div class="nav"><span></span><button class="btn big" type="submit" id="msubmit">미팅 신청하기</button></div></form>';
+  }
+  go(head + body + (step!==1 ? '<div class="nav" style="margin-top:16px">'+back+'</div>' : '<div class="nav" style="margin-top:8px">'+back+'</div>'));
+  track('meet_step', String(step));
+
+  var b0 = document.getElementById('mback'); if (b0) b0.onclick = function(){ renderMeet(step-1); };
+  var b1 = document.getElementById('mback0'); if (b1) b1.onclick = function(){ renderResult(); };
+  ['mdiag','mdiag2'].forEach(function(id){ var x=document.getElementById(id); if (x) x.onclick=function(){ track('diag_from_meet'); S.step=0; S.from='diag'; renderQ(); }; });
+  var mo = document.getElementById('mopts');
+  if (mo) mo.onclick = function(e){ var b=e.target.closest('.opt'); if(!b) return;
+    if (b.dataset.m){ S.mode=b.dataset.m; track('meet_mode', S.mode); }
+    Array.prototype.forEach.call(mo.querySelectorAll('.opt'),function(x){x.setAttribute('aria-pressed',x===b); var c=x.querySelector('.ck'); if(c) c.textContent=x===b?'✓':'';});
+    setTimeout(function(){ renderMeet(step+1); }, 150); };
+  var md = document.getElementById('mdates');
+  if (md){ var upd=function(){ document.getElementById('mnext').disabled = !(S.dates.length && S.time); };
+    md.onclick = function(e){ var b=e.target.closest('.date'); if(!b) return; var d=b.dataset.d, i=S.dates.indexOf(d);
+      if (i>-1) S.dates.splice(i,1); else { if (S.dates.length>=2) S.dates.shift(); S.dates.push(d); }
+      Array.prototype.forEach.call(md.querySelectorAll('.date'),function(x){x.setAttribute('aria-pressed', S.dates.indexOf(x.dataset.d)>-1);}); upd(); };
+    document.getElementById('mtime').onclick = function(e){ var b=e.target.closest('.opt'); if(!b) return; S.time=b.dataset.t2;
+      Array.prototype.forEach.call(this.querySelectorAll('.opt'),function(x){x.setAttribute('aria-pressed',x===b);}); upd();
+      if (S.dates.length) setTimeout(goNext, 150); };
+    var goNext = function(){ track('meet_dates', S.dates.join(','), S.time); renderMeet(2); };
+    document.getElementById('mnext').onclick = goNext;
+  }
+  var f = document.getElementById('mform');
+  if (f) f.onsubmit = function(e){ e.preventDefault();
+    var btn = document.getElementById('msubmit'); btn.disabled = true; btn.textContent = '접수 중…';
+    var host = CTX.hosts.filter(function(h){return h.id===S.host;})[0] || CTX.hosts[0];
+    var data = {ts:new Date().toISOString(), sid:S.sid, rid:CTX.rid, company:val('f-co'), contact:val('f-nm'), phone:val('f-ph'), email:val('f-em'), memo:val('f-memo'),
+      host:S.host, hostLabel:hostLabel(host), mode:S.mode, dates:S.dates.slice().sort().map(function(iso){ var d=new Date(iso+'T12:00:00'); return (d.getMonth()+1)+'/'+d.getDate()+'('+'일월화수목금토'[d.getDay()]+')'; }).join(', '), time:S.time,
+      needs:S.needs.join(','), size:S.size, stage:S.stage, block:S.block, from:S.from};
+    var ok = function(){ track('meet_submit', S.host, S.mode); renderDone(data, host); };
+    var fail = function(){ btn.disabled=false; btn.textContent='다시 시도하기'; alert('접수 중 문제가 생겼습니다. 잠시 후 다시 눌러 주세요.'); };
+    if (IS_GAS) google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitMeeting(data);
+    else if (CTX.endpoint) fetch(CTX.endpoint,{method:'POST',mode:'no-cors',body:JSON.stringify({type:'meeting',data:data})}).then(ok,fail);
+    else { try{ var k='hunet27_meetings',a=JSON.parse(localStorage.getItem(k)||'[]'); a.push(data); localStorage.setItem(k,JSON.stringify(a)); }catch(_){} ok(); }
+  };
+}
+function val(id){ return (document.getElementById(id).value||'').trim(); }
+function renderDone(d, host){
+  var modeL = {visit:'방문 미팅',video:'화상 미팅',call:'전화 먼저'}[d.mode]||'';
+  var timeL = {am:'오전',pm:'오후',any:'아무 때나'}[d.time]||'';
+  var prep = (S.needs.length ? S.needs.map(function(k){return SOL[k].tag;}).join(' · ') : '2027 교육계획 전반') + (S.from==='card:labs30' ? ' · LABS 3.0 전환 안내와 시연' : '');
+  go('<section class="done"><div class="big-ck">✓</div><h2 style="font-size:22px">신청이 접수되었습니다</h2>'+
+     '<p style="color:var(--ink2)">'+esc(hostLabel(host))+'가 <b>오늘 중</b> 연락드려 일정을 확정하겠습니다.</p>'+
+     '<div class="summary"><div><span>만날 분</span><b>'+esc(hostLabel(host))+'</b></div><div><span>방식</span><b>'+modeL+'</b></div><div><span>희망 일정</span><b>'+esc(d.dates)+' · '+timeL+'</b></div><div><span>준비해 갈 것</span><b>'+esc(prep)+' 맞춤 자료</b></div></div>'+
+     (S.needs.length?'':'<p class="privacy">진단을 해 주시면 미팅 때 더 정확한 자료를 준비할 수 있어요. <button class="link" id="ddiag">30초 진단하기</button></p>')+
+     '<p class="foot">급하신 경우 대표전화 1588-6559로 연락 주셔도 됩니다.</p></section>');
+  var dd = document.getElementById('ddiag'); if (dd) dd.onclick = function(){ S.step=0; S.from='diag'; renderQ(); };
+}
+
+/* ============ 7. 시작 ============ */
+if (CTX.__static && CTX.src==='mail') track('mail_click', CTX.preNeed||CTX.go||'');
+track('land', CTX.preNeed||CTX.go||'direct');
+if (CTX.go==='meet') { S.from='skip'; renderMeet(0); } else renderQ();
+</script>
+</body>
+</html>
