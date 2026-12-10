@@ -99,6 +99,7 @@ a{color:inherit}
 .check details[open] summary::after{content:"–"}
 .check summary .n{color:var(--muted)}
 .check p{font-size:14px;color:var(--ink2);padding:6px 0 0 26px}
+.check .gov-btn{margin-top:10px;font-size:14px}
 .labs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .labs>div{border:1px solid var(--line);border-radius:6px;padding:14px 16px}
 .labs span{font-size:13px;color:var(--muted)}
@@ -249,7 +250,7 @@ var STAGE_NOTE = {
   fixed: '<b>계획이 확정되셨다면</b> 실행 준비가 핵심입니다. 연수원은 <b>2주면 오픈</b>되니, 일정만 맞춰 보시면 됩니다.'
 };
 var CHECKLIST = [
-  ['우선지원대상기업인지 먼저 확인','고용24 → 마이페이지 → 재직자 훈련관리 → 사업주 훈련 → 지원한도 조회. 우선지원대상이면 AI 기초 최대 100%, HRD 아카이브 90% 등 지원 폭이 커집니다.'],
+  ['우리 회사 훈련 지원한도 먼저 확인','고용24 <b>기업</b> 로그인 → <b>직업능력개발</b> → <b>사업주훈련</b> → <b>지원한도 조회</b>. 표의 <b>지급가능액(자사)</b>이 올해 쓸 수 있는 금액입니다.<br><a class="btn ghost gov-btn" href="https://www.work24.go.kr" target="_blank" rel="noopener" data-t="subsidy_lookup" data-i="checklist">고용24에서 조회하기 →</a>'],
   ['법정 · 안전보건교육을 연간 캘린더에 먼저','5대 법정의무교육과 상 · 하반기 안전보건교육 일정을 먼저 박아 두면, 나머지 교육 일정이 겹치지 않습니다.'],
   ['AI 교육은 수준 진단부터','부서 · 직급별 AI 활용 격차를 먼저 보면 "누구에게 무엇을"이 정해지고, 교육 후 같은 진단으로 변화를 보고할 수 있습니다.'],
   ['정부지원은 공고 전에 계획 확정','정부지원 과정은 공고 후 정해진 물량 안에서 운영됩니다. 대상 · 인원을 미리 정해 두면 공고 즉시 신청할 수 있습니다.'],
