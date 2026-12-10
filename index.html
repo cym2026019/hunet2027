@@ -100,6 +100,19 @@ a{color:inherit}
 .check summary .n{color:var(--muted)}
 .check p{font-size:14px;color:var(--ink2);padding:6px 0 0 26px}
 .check .gov-btn{margin-top:10px;font-size:14px}
+.req-box{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:8px;display:grid;gap:12px}
+.req-box h2{font-size:17px;line-height:1.45}
+.req-box p{font-size:14px;color:var(--ink2);line-height:1.7}
+.picks{display:grid;gap:8px}
+.picks button{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:11px 12px;font-size:14px;cursor:pointer}
+.picks .ck{display:grid;place-items:center;flex:none;width:18px;height:18px;border:1px solid #BBB;border-radius:3px;font-size:12px;color:#fff}
+.picks button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.picks button[aria-pressed="true"] .ck{background:var(--ink);border-color:var(--ink)}
+.mf{display:grid;gap:8px}
+.mf input{width:100%;border:1px solid var(--line);border-radius:6px;padding:11px 12px;font-size:15px}
+.mf input:focus{border-color:var(--ink);outline:none}
+.btn.dark{background:var(--ink)}
+.btn.dark:hover{background:#000}
 .gov-look{margin-top:24px;padding:18px;background:var(--soft);border-radius:8px;display:grid;gap:10px;justify-items:start}
 .gov-look>b{font-size:16px}
 .gov-look p{font-size:14px;color:var(--ink2);line-height:1.7}
@@ -355,6 +368,7 @@ function renderResult(){
      secOpen('check')+'2027 계획 체크리스트</h2>'+chk+
      '<section class="cta-box"><h2>30분이면 맞춤으로 정리해 드립니다</h2><p>2027 교육계획 초안과 받을 수 있는 정부지원을 함께 봐 드려요. 도입 여부는 들어보시고 정하셔도 됩니다.</p><button class="btn big block" id="cta">미팅 날짜 고르기</button>'+
      '<div style="display:flex;gap:16px;flex-wrap:wrap"><a class="link" href="'+esc(propUrl())+'" target="_blank" rel="noopener" data-t="proposal_click" data-i="full">제안서 전체 보기</a><button class="link" id="restart">다시 진단하기</button></div></section>'+
+     materialBox() +
      '<section class="gov-look"><b>우리 회사 훈련 지원한도 조회하기</b><p>고용24 <b>기업</b> 로그인 → <b>직업능력개발</b> → <b>사업주훈련</b> → <b>지원한도 조회</b><br>표의 <b>지급가능액(자사)</b>이 올해 쓸 수 있는 금액입니다.</p><a class="btn ghost" href="https://www.work24.go.kr" target="_blank" rel="noopener" data-t="subsidy_lookup" data-i="result_end">고용24에서 조회하기 →</a></section>'+
      '<p class="foot">※ 정부지원 기준은 2026년 사업 공고 기준이며, 2027년 지원율 · 조건은 정부 공고에 따라 달라질 수 있습니다. 우선지원대상기업(중소기업) 소속 고용보험 가입 근로자 대상이며 수료 기준을 충족해야 지원됩니다.</p>');
 
@@ -366,6 +380,40 @@ function renderResult(){
   document.getElementById('cta').onclick = function(){ track('meet_open','result_cta'); S.from='result'; renderMeet(0); };
   document.getElementById('cta2').onclick = function(){ track('meet_open','result_mid'); S.from='result'; renderMeet(0); };
   document.getElementById('restart').onclick = function(){ track('restart'); S.step=0; app.onclick=null; renderQ(); };
+  bindMaterial();
+}
+/* 미팅보다 가벼운 요청: 자료로 먼저 받기 (미팅신청 탭에 '자료 요청'으로 쌓이고 알림 메일이 옵니다) */
+var MATERIALS = [['report','이 진단 결과, 내부 보고용 정리본'],['gov','우리 회사가 받을 수 있는 정부지원 사업'],['plan','우리 규모 기준 2027 교육계획 예시']];
+function materialBox(){
+  return '<section class="req-box" id="mat"><h2>미팅이 부담스러우시면, 자료로 먼저 받아보세요</h2>'+
+    '<p>필요한 것을 고르시면 채영민 매니저가 정리해서 메일로 보내드립니다.</p>'+
+    '<div class="picks">'+MATERIALS.map(function(m,i){return '<button type="button" data-mat="'+m[0]+'" aria-pressed="'+(i===0)+'"><span class="ck">✓</span>'+m[1]+'</button>';}).join('')+'</div>'+
+    '<div class="mf"><input id="mat-co" placeholder="회사명" autocomplete="organization" value="'+esc(CTX.company||'')+'"><input id="mat-nm" placeholder="성함 · 직급 (선택)" autocomplete="name"><input id="mat-em" type="email" placeholder="받으실 이메일" autocomplete="email"></div>'+
+    '<button class="btn block dark" id="mat-go">메일로 받기</button></section>';
+}
+function bindMaterial(){
+  var box = document.getElementById('mat'); if (!box) return;
+  box.onclick = function(e){
+    var p = e.target.closest('[data-mat]'); if (p){ p.setAttribute('aria-pressed', p.getAttribute('aria-pressed')!=='true'); return; }
+    if (e.target.id !== 'mat-go') return;
+    var picked = [].slice.call(box.querySelectorAll('[data-mat][aria-pressed="true"]')).map(function(b){ return b.dataset.mat; });
+    var co = val('mat-co'), em = val('mat-em');
+    if (!picked.length){ alert('받으실 자료를 하나 이상 골라 주세요.'); return; }
+    if (!co){ document.getElementById('mat-co').focus(); return; }
+    if (!/.+@.+\..+/.test(em)){ document.getElementById('mat-em').focus(); return; }
+    var labels = picked.map(function(k){ return MATERIALS.filter(function(m){ return m[0]===k; })[0][1]; });
+    var host = CTX.hosts[0];
+    var data = {ts:new Date().toISOString(), sid:S.sid, rid:CTX.rid, company:co, contact:val('mat-nm'), phone:'', email:em, memo:'[자료 요청] '+labels.join(' / '),
+      host:host.id, hostLabel:hostLabel(host), mode:'자료 요청', dates:labels.join(', '), time:'',
+      needs:S.needs.join(','), size:S.size, stage:S.stage, block:S.block, from:'material'};
+    var btn = document.getElementById('mat-go'); btn.disabled = true; btn.textContent = '보내는 중…';
+    var ok = function(){ track('material_submit', picked.join(','), co);
+      box.innerHTML = '<h2>요청이 접수되었습니다</h2><p>'+esc(co)+' 담당자님, 확인 후 입력하신 메일(<b>'+esc(em)+'</b>)로 정리해서 보내드리겠습니다.<br>궁금하신 점은 보내드린 메일에 회신 주셔도 됩니다.</p>'; };
+    var fail = function(){ btn.disabled=false; btn.textContent='다시 시도하기'; alert('접수 중 문제가 생겼습니다. 잠시 후 다시 눌러 주세요.'); };
+    if (IS_GAS) google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submitMeeting(data);
+    else if (CTX.endpoint) fetch(CTX.endpoint,{method:'POST',mode:'no-cors',body:JSON.stringify({type:'meeting',data:data})}).then(ok,fail);
+    else { try{ var k='hunet27_meetings',a=JSON.parse(localStorage.getItem(k)||'[]'); a.push(data); localStorage.setItem(k,JSON.stringify(a)); }catch(_){} ok(); }
+  };
 }
 var SEC = {
   rec:   ['#ED1C24', '<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>'],
